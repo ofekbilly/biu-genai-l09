@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Environment / secrets
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Claude Code local-only settings (agents in .claude/agents ARE tracked)
+.claude/settings.local.json
+
+# NOTE: texts/, runs/, results/, screenshots/, versions/ and .claude/ are tracked on purpose.
