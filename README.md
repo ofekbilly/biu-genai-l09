@@ -1,8 +1,10 @@
 # L09 — Translation-Loop Evals: Does Meaning Survive EN → FR → HE → EN?
 
+> **Individual (solo) submission:** I completed this assignment individually, not in pairs or as part of a team.
+>
 > **Course context:** בינה מלאכותית יוצרת (Generative AI), תרגול 09 (Tirgul 09). A lab on **evaluating** LLM pipelines: blind sub-agents, noise injection, an independent LLM judge, blind human labels, confusion matrices and a paired permutation A/B test.
 
-A short English psychology text is pushed through three **blind** translation sub-agents: English → French → Hebrew → English. An **independent judge** then asks one question: *did the meaning survive?* Controlled character and word noise is injected first to measure how sensitive the loop is. Then we test whether the automatic metrics (and the judge) can be trusted at all.
+A short English psychology text is pushed through three **blind** translation sub-agents: English → French → Hebrew → English. An **independent judge** then asks one question: *did the meaning survive?* Controlled character and word noise is injected first to measure how sensitive the loop is. I then test whether the automatic metrics (and the judge) can be trusted at all.
 
 ## Architecture
 
@@ -116,8 +118,8 @@ python -m uv run ab_test.py
 
 ### 4. Paired permutation A/B test ([results/ab.md](results/ab.md))
 - **Setup:** H₀ is *version B is not better than version A*. The test uses 15 matched (text, noise, level) pairs and 10,000 sign flips with `random.seed(0)`.
-- **judge_score:** 2.80 → 2.87, **p = 0.4926** (effect size +0.10), so we **fail to reject H₀**. Version B's silent entity checklist did not measurably improve preserved meaning.
-- **levenshtein_sim:** 0.728 → 0.749, **p = 0.0404** (effect size +0.49). The surface wording is slightly closer to the original. This is borderline after testing two metrics, and it is the metric we just showed to be unreliable.
+- **judge_score:** 2.80 → 2.87, **p = 0.4926** (effect size +0.10), so I **fail to reject H₀**. Version B's silent entity checklist did not measurably improve preserved meaning.
+- **levenshtein_sim:** 0.728 → 0.749, **p = 0.0404** (effect size +0.49). The surface wording is slightly closer to the original. This is borderline after testing two metrics, and it is the metric that Section 3 showed to be unreliable.
 
 ### 5. The 10/90 engineering audit ([evals.md](evals.md))
 - **Result:** of about **$0.32** in measured API cost across 148 calls, the actual product (Version A's 48 translator calls) is about **$0.019, roughly 6%**. The other **~94%** went to evaluation: the Sonnet judge, the full Version B A/B run, the per-call calibration and the Step 4/7 checks.

@@ -17,4 +17,4 @@
 
 ## Conclusion
 
-Version B significantly improves levenshtein_sim (p = 0.0404) but not judge_score (p = 0.4926), so for judge_score we fail to reject H0: no statistically significant improvement in judged meaning preservation was proven on these 15 pairs.
+Version B significantly improves levenshtein_sim (p = 0.0404) but not judge_score (p = 0.4926), so for judge_score I fail to reject H0: no statistically significant improvement in judged meaning preservation was proven on these 15 pairs.

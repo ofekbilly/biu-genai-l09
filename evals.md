@@ -24,7 +24,7 @@ Raw data: [A.csv](results/A.csv) · [B.csv](results/B.csv). Plots: [noise-A.png]
   - Character typos are mostly repaired.
 - **Humans:** the judge agrees with 10 blind human labels **90%** of the time, vs **50%** for `levenshtein_sim ≥ 0.75`.
 - **A/B, 15 matched pairs:**
-  - B's gain on the judge score is not significant (p = 0.49), so we fail to reject H0.
+  - B's gain on the judge score is not significant (p = 0.49), so I fail to reject H0.
   - B's gain on Levenshtein is small (+0.021, p = 0.040), which is borderline after testing 2 metrics.
 
 ## 3. When does each metric lie?

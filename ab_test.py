@@ -102,19 +102,19 @@ def main() -> None:
     js, lv = results["judge_score"], results["levenshtein_sim"]
     if js["p"] < ALPHA and lv["p"] < ALPHA:
         concl = (f"With p = {js['p']:.4f} for judge_score and p = {lv['p']:.4f} for "
-                 f"levenshtein_sim (both < {ALPHA}), we reject H0: version {args.b} shows a "
+                 f"levenshtein_sim (both < {ALPHA}), I reject H0: version {args.b} shows a "
                  f"statistically significant improvement over version {args.a}.")
     elif lv["p"] < ALPHA or js["p"] < ALPHA:
         win, lose = (lv, js) if lv["p"] < ALPHA else (js, lv)
         wn, ln = ("levenshtein_sim", "judge_score") if win is lv else ("judge_score", "levenshtein_sim")
         concl = (f"Version {args.b} significantly improves {wn} (p = {win['p']:.4f}) but not "
-                 f"{ln} (p = {lose['p']:.4f}), so for {ln} we fail to reject H0: no statistically "
+                 f"{ln} (p = {lose['p']:.4f}), so for {ln} I fail to reject H0: no statistically "
                  f"significant improvement in "
                  f"{'judged meaning preservation' if ln == 'judge_score' else 'string similarity'}"
                  f" was proven on these {len(keys)} pairs.")
     else:
         concl = (f"With p = {js['p']:.4f} for judge_score and p = {lv['p']:.4f} for "
-                 f"levenshtein_sim (both ≥ {ALPHA}), we fail to reject H0: no statistically "
+                 f"levenshtein_sim (both ≥ {ALPHA}), I fail to reject H0: no statistically "
                  f"significant improvement of version {args.b} over version {args.a} was proven "
                  f"on these {len(keys)} pairs.")
     lines += ["", "## Conclusion", "", concl, ""]
